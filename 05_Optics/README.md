@@ -43,6 +43,7 @@ The calculations use normalized coordinates, so the plots show spatial-frequency
 | `beam_gain_noise_study.py` | How do gain and measurement noise affect control? | RMS error, settling step, and representative histories |
 | `beam_control_validation.py` | Do the RMS trends persist across random seeds? | Mean RMS and sample spread from five repeatable trials |
 | `spectrometer_calibration.py` | How can detector pixels be converted to wavelength? | Linear fit, residuals, and an unknown-line estimate |
+| `stripe_imaging.py` | How does defocus affect visible detail? | Simulated stripe images and contrast values |
 
 ## Key Results
 
@@ -79,6 +80,7 @@ python3 05_Optics/beam_feedback_control.py
 python3 05_Optics/beam_gain_noise_study.py
 python3 05_Optics/beam_control_validation.py
 python3 05_Optics/spectrometer_calibration.py
+python3 05_Optics/stripe_imaging.py
 ```
 
 Run the automated tests with:
@@ -361,3 +363,29 @@ range. It does not independently validate absolute optical power, the entire
 - The multi-seed validation uses five simulated noise sequences, not experimental detector data.
 
 The most important lesson from this project was not only how to generate a diffraction plot, but how to compare cases fairly, vary one parameter at a time, test expected behavior, and check numerical convergence.
+
+## Stripe Imaging: Day 1
+
+How much contrast does the same defocus remove from coarse and fine detail?
+For this separate, simplified incoherent imaging model, the diffraction
+intensity of a point acts as a blur kernel ([MIT optics notes](https://ocw.mit.edu/courses/2-71-optics-spring-2014/ecd8b4c1c7717a31e961837de299879b_MIT2_71S14_lec25_notes.pdf#page=8)).
+The stripes are constant vertically, so summing the 2D point-spread function
+along that direction gives a 1D kernel. Each kernel sums to one to preserve
+uniform brightness. Convolution wraps at the ends to model a repeating target.
+
+| Stripe period (simulation samples) | Input | In focus | Defocused (0.5 waves) |
+| ---: | ---: | ---: | ---: |
+| 32 | 1.000 | 0.927 | 0.886 |
+| 8 | 1.000 | 0.666 | 0.188 |
+
+Contrast is `(brightest - darkest) / (brightest + darkest)`. All panels use
+the same brightness scale. In this example, the finer pattern loses more
+contrast with defocus. The periods are simulation samples, not calibrated
+camera pixels, and the contrast of these square-wave targets is not an MTF
+measurement.
+
+![Simulated coarse and fine stripes in focus and with defocus](../assets/stripe_imaging.png)
+
+Planned follow-ups: sweep stripe frequency (Day 2), check numerical contrast
+against a sinusoidal reference (Day 3), and document the results and limits
+(Day 4).

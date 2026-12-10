@@ -116,6 +116,7 @@ See the [optics study guide](05_Optics/README.md) for the model, experiment sequ
 - `beam_gain_noise_study.py`: Compares controller gain and measurement noise using RMS error and settling time.
 - `beam_control_validation.py`: Repeats the gain-and-noise comparison across several random seeds.
 - `spectrometer_calibration.py`: Fits a pixel-to-wavelength calibration and checks its residual error.
+- `stripe_imaging.py`: Compares how defocus changes the contrast of coarse and fine stripes.
 
 ### `06_Astronomy`
 
@@ -192,6 +193,7 @@ python3 05_Optics/beam_feedback_control.py
 python3 05_Optics/beam_gain_noise_study.py
 python3 05_Optics/beam_control_validation.py
 python3 05_Optics/spectrometer_calibration.py
+python3 05_Optics/stripe_imaging.py
 python3 06_Astronomy/exoplanet_transit.py
 python3 06_Astronomy/transit_study.py
 python3 06_Astronomy/mars_oxygen_escape.py
