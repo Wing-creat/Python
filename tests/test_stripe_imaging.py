@@ -9,9 +9,22 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "05_Optics"))
 
 from stripe_imaging import image_stripes, line_spread, michelson_contrast
+from stripe_contrast_sweep import contrast_sweep
 
 
 class StripeImagingTests(unittest.TestCase):
+    def test_sweep_reproduces_day_one_contrasts(self):
+        periods = [32, 8]
+        focused = contrast_sweep(periods, line_spread(0.0))
+        defocused = contrast_sweep(periods, line_spread(0.5))
+        np.testing.assert_allclose(focused, [0.927, 0.666], atol=0.0005)
+        np.testing.assert_allclose(defocused, [0.886, 0.188], atol=0.0005)
+
+    def test_averaging_a_full_six_sample_cycle_removes_contrast(self):
+        # Six does not divide the 256-sample window used on Day 1.
+        contrast = contrast_sweep([12, 6], np.ones(6) / 6)
+        np.testing.assert_allclose(contrast, [1.0, 0.0], atol=1e-12)
+
     def test_uniform_input_keeps_its_brightness(self):
         kernel = line_spread(0.5)
         self.assertAlmostEqual(float(kernel.sum()), 1.0)

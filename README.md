@@ -17,7 +17,7 @@ The work ranges from early syntax exercises to tested simulations and comparison
 - [Computational physics](#02_computational_physics): motion, energy, circuits, sensors, and everyday engineering models.
 - [Systems simulation](#03_systems_simulation): small rule-based and resource-budget examples.
 - [Robotics](#04_robotics_simulator): differential-drive motion and two-link arm geometry.
-- [Optics](05_Optics/README.md): Fourier optics, beam alignment, and spectrometer calibration.
+- [Optics](05_Optics/README.md): Fourier optics, beam alignment, spectrometer calibration, and stripe imaging.
 - [Astronomy and Mars oxygen](06_Astronomy/README.md): exoplanet transits, an oxygen escape-speed comparison, and habitat storage, outage, and reserve studies.
 - [How to run and test](#how-to-run): commands and the repository test suite.
 
@@ -117,6 +117,7 @@ See the [optics study guide](05_Optics/README.md) for the model, experiment sequ
 - `beam_control_validation.py`: Repeats the gain-and-noise comparison across several random seeds.
 - `spectrometer_calibration.py`: Fits a pixel-to-wavelength calibration and checks its residual error.
 - `stripe_imaging.py`: Compares how defocus changes the contrast of coarse and fine stripes.
+- `stripe_contrast_sweep.py`: Plots stripe contrast at 15 spatial frequencies and marks the largest loss from defocus.
 
 ### `06_Astronomy`
 
@@ -194,6 +195,7 @@ python3 05_Optics/beam_gain_noise_study.py
 python3 05_Optics/beam_control_validation.py
 python3 05_Optics/spectrometer_calibration.py
 python3 05_Optics/stripe_imaging.py
+python3 05_Optics/stripe_contrast_sweep.py
 python3 06_Astronomy/exoplanet_transit.py
 python3 06_Astronomy/transit_study.py
 python3 06_Astronomy/mars_oxygen_escape.py

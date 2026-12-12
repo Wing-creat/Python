@@ -1,7 +1,7 @@
 # Introductory Computational-Optics Studies
 
 This folder contains a Fourier-optics learning sequence, a simulated beam-alignment
-extension, and a separate spectrometer-calibration exercise. The Fourier-optics
+extension, a spectrometer-calibration exercise, and a stripe-imaging study. The Fourier-optics
 sequence asks how an aperture and simple wavefront errors affect a far-field
 diffraction pattern, then checks numerical stability and agreement with Airy theory.
 
@@ -44,6 +44,7 @@ The calculations use normalized coordinates, so the plots show spatial-frequency
 | `beam_control_validation.py` | Do the RMS trends persist across random seeds? | Mean RMS and sample spread from five repeatable trials |
 | `spectrometer_calibration.py` | How can detector pixels be converted to wavelength? | Linear fit, residuals, and an unknown-line estimate |
 | `stripe_imaging.py` | How does defocus affect visible detail? | Simulated stripe images and contrast values |
+| `stripe_contrast_sweep.py` | Which stripe spacing loses the most contrast? | Two contrast curves across 15 spatial frequencies |
 
 ## Key Results
 
@@ -81,6 +82,7 @@ python3 05_Optics/beam_gain_noise_study.py
 python3 05_Optics/beam_control_validation.py
 python3 05_Optics/spectrometer_calibration.py
 python3 05_Optics/stripe_imaging.py
+python3 05_Optics/stripe_contrast_sweep.py
 ```
 
 Run the automated tests with:
@@ -386,6 +388,21 @@ measurement.
 
 ![Simulated coarse and fine stripes in focus and with defocus](../assets/stripe_imaging.png)
 
-Planned follow-ups: sweep stripe frequency (Day 2), check numerical contrast
-against a sinusoidal reference (Day 3), and document the results and limits
-(Day 4).
+## Stripe Imaging: Day 2
+
+Do the finest stripes lose the most contrast? I kept the two focus settings
+from Day 1 and tested every even period from 32 down to 4 samples. One cycle
+contains one bright stripe and one dark stripe of equal width. Repeating a
+single complete cycle avoids cutting a stripe at the boundary.
+
+![Contrast of square-wave stripes in focus and with defocus](../assets/stripe_contrast_sweep.png)
+
+Moving right means finer stripes: spatial frequency is `1 / period`.
+The largest measured drop was **0.500** at a period of **10 samples**
+(0.100 cycles per sample), from 0.795 in focus to 0.295 with defocus.
+At 4 samples, even the focused image had only 0.172 contrast. The smaller
+gap there reflects two low-contrast images, not sharper detail.
+
+These are square-wave contrast measurements, not an MTF curve.
+Next: check the model with sinusoidal stripes (Day 3), then summarize
+the results and limitations (Day 4).
