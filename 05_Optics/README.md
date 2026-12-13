@@ -45,6 +45,7 @@ The calculations use normalized coordinates, so the plots show spatial-frequency
 | `spectrometer_calibration.py` | How can detector pixels be converted to wavelength? | Linear fit, residuals, and an unknown-line estimate |
 | `stripe_imaging.py` | How does defocus affect visible detail? | Simulated stripe images and contrast values |
 | `stripe_contrast_sweep.py` | Which stripe spacing loses the most contrast? | Two contrast curves across 15 spatial frequencies |
+| `sinusoidal_validation.py` | Can the blur kernel predict sinusoidal contrast? | Measured and predicted contrast with absolute errors |
 
 ## Key Results
 
@@ -83,6 +84,7 @@ python3 05_Optics/beam_control_validation.py
 python3 05_Optics/spectrometer_calibration.py
 python3 05_Optics/stripe_imaging.py
 python3 05_Optics/stripe_contrast_sweep.py
+python3 05_Optics/sinusoidal_validation.py
 ```
 
 Run the automated tests with:
@@ -404,5 +406,27 @@ At 4 samples, even the focused image had only 0.172 contrast. The smaller
 gap there reflects two low-contrast images, not sharper detail.
 
 These are square-wave contrast measurements, not an MTF curve.
-Next: check the model with sinusoidal stripes (Day 3), then summarize
-the results and limitations (Day 4).
+
+## Stripe Imaging: Day 3
+
+I replaced the sharp black and white bars with a smooth cosine so each target
+contains just one spatial frequency plus a constant background. I kept the
+15 periods and both focus settings from Day 2.
+
+1. **Measure:** Blur one cycle of `0.5 + 0.5 cos(2πx / T)` and calculate its
+   Michelson contrast. Each even period `T` samples both the peak and trough.
+2. **Predict:** Use the kernel weights `h[k]` at offsets `k` from the center.
+   For this symmetric, unit-sum kernel and unit input contrast, the predicted
+   contrast is `|sum(h[k] cos(2πk / T))|`. This is the magnitude of the
+   kernel's Fourier response at that frequency.
+
+| Period (samples) | Defocus (waves) | Measured | Predicted |
+| ---: | ---: | ---: | ---: |
+| 10 | 0.0 | 0.6379 | 0.6379 |
+| 10 | 0.5 | 0.2458 | 0.2458 |
+
+All 30 absolute differences were below the test tolerance of `1e-12`.
+Both methods use the same blur kernel, so this checks the calculations,
+not how accurately the kernel describes a real lens.
+
+Next: summarize the results and limitations (Day 4).
