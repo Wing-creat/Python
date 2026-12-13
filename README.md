@@ -1,15 +1,46 @@
-# Python
+# Zhihao Wei | Engineering Physics
 
-I am a first-year Engineering Physics student at the University of the Pacific. This repository is my ongoing Python learning portfolio: small, runnable projects that connect coursework and curiosity with numerical methods, computational physics, optics, astronomy, and basic robotics.
+**University of the Pacific · School of Engineering and Computer Science · Class of 2030**
 
-The work ranges from early syntax exercises to tested simulations and comparisons with analytical results. It is a record of what I am learning, not a claim that these scripts are complete research or production software. Across the projects, I practice:
+I’m a first-year Engineering Physics student. I use Python to explore questions like
+why fine details disappear when a lens goes out of focus, or how a robot arm can
+reach the same point in two different ways. This portfolio follows my progress
+from my first Python exercises to simulations I can check against theory.
 
-- basic Python syntax and functions
-- using formulas in code
-- checking simple input errors
-- working with lists, dictionaries, and classes
-- plotting results with `matplotlib`
-- explaining assumptions and checking results against physical expectations
+**Research interests:** Computational optics and photonics, robotics and autonomous
+systems, numerical modeling, sensors and feedback control.
+
+[Featured projects](#featured-projects) · [Engineering background](#engineering-background) · [All topics](#explore-the-repository) · [Run the code](#how-to-run)
+
+## Featured Projects
+
+| Project | What I explored |
+| --- | --- |
+| [Fourier optics](05_Optics/README.md#validation-against-the-airy-pattern) | I compared a circular aperture’s simulated diffraction pattern with Airy theory and measured the error at five grid resolutions. |
+| [Active optical alignment](05_Optics/README.md#active-alignment-day-four-gain-and-noise-study) | I varied feedback gain and sensor noise to see how quickly a simulated beam settled and how far it stayed from the center. |
+| [Stripe imaging and contrast](05_Optics/README.md#stripe-imaging-day-2) | The finest stripes didn’t lose the most contrast under defocus. I then [checked sinusoidal stripes](05_Optics/README.md#stripe-imaging-day-3) against the blur kernel’s frequency response. |
+| [Two-link arm kinematics](#two-link-arm-inverse-kinematics) | I found two joint configurations for one target and checked both by calculating the tip position from the angles. |
+| [Mars habitat oxygen storage](06_Astronomy/README.md#mars-oxygen-day-6-wrap-up) | In a four-day production outage scenario, I checked the starting reserve calculation against a day-by-day simulation. |
+| [Exoplanet transits](06_Astronomy/README.md#exoplanet-transit-parameter-comparison) | I changed a planet’s radius and path across a star to see how each affects the depth and duration of a simulated transit. |
+
+| [Where does defocus reduce contrast most?](05_Optics/README.md#stripe-imaging-day-2) | [How can two arm poses reach one target?](#two-link-arm-inverse-kinematics) |
+| :---: | :---: |
+| ![Contrast loss peaks at a period of 10 samples among the tested stripes](assets/stripe_contrast_sweep.png) | ![Elbow-up and elbow-down solutions for the same target](assets/two_link_inverse_kinematics.png) |
+
+## Engineering Background
+
+These experiences outside this repository shape the questions I explore in Python.
+
+- **National robotics competition, China:** My teammate and I won the national championship in Grade 11. We built, wired, and programmed a mobile robot for a timed navigation challenge using sensors.
+- **AIR Club, Autonomous Drone Team:** I work with teammates at Pacific to assemble quadcopter frames and motor arms.
+- **Mars Smart Greenhouse (IDEA 010):** I co-designed a greenhouse prototype and wrote Arduino logic to monitor environmental sensors and flag conditions that needed attention.
+- **Dean’s Student Leadership Council:** I was selected as a first-year representative for the School of Engineering and Computer Science.
+
+## Technical Skills
+
+- **Python and scientific computing:** NumPy, SciPy, Matplotlib, Git, GitHub, VS Code
+- **Numerical methods:** Fast Fourier transforms, RK4 integration, Monte Carlo simulation, grid convergence checks
+- **Hardware and design:** Arduino Uno, environmental sensors, Tinkercad, 3D printing, mechanical assembly and wiring
 
 ## Explore the Repository
 
@@ -23,7 +54,7 @@ The work ranges from early syntax exercises to tested simulations and comparison
 
 ## Learning Timeline
 
-The earliest scripts document my Python practice before university. Updates were less regular during my summer 2026 move and orientation. Since starting Engineering Physics at the University of the Pacific in fall 2026, I have continued with small projects tied to introductory engineering and physics ideas, then built longer, step-by-step studies in optics and astronomy. The older exercises remain here to show that progression.
+The earliest scripts document my Python practice before university. Updates were less regular during my summer 2026 move and orientation. During my first semester at Pacific (Fall 2026), I connected small Python projects to my engineering and physics coursework and built longer studies in optics and astronomy. I kept the early exercises here to show how my approach has changed.
 
 ## Repository Structure
 
