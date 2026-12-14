@@ -62,6 +62,7 @@ The calculations use normalized coordinates, so the plots show spatial-frequency
 | Multi-seed control validation | Five repeatable trials confirm that high gain produces more RMS position error under both tested noise levels |
 | Grid refinement | The `0.5`-wave result changes by only `0.000084` from `257 × 257` to `513 × 513` |
 | Spectrometer calibration | Example reference lines give an RMSE of about `0.0848 nm` and estimate pixel `716` as `518.99 nm` |
+| [Stripe imaging](#stripe-imaging-day-4) | Of 15 square-wave periods, 10 samples per cycle gave the largest absolute contrast loss at 0.5 waves of defocus. |
 
 These results show that defocus and tilt have different signatures. Defocus spreads light and lowers the peak, while tilt mainly shifts the location of the pattern.
 
@@ -113,7 +114,9 @@ The tests verify several physical and numerical expectations:
 - finer grids produce a more stable defocus result;
 - a known linear pixel-to-wavelength relationship is recovered correctly;
 - calibration residuals use the stated `known - fitted` sign convention;
-- each plotting function can write to a requested output directory.
+- the stripe sweep reproduces the two original examples;
+- sinusoidal contrast agrees with a hand calculation and the kernel response;
+- the plotting tests check that figures can be saved.
 
 ## Spectrometer Wavelength Calibration
 
@@ -429,4 +432,33 @@ All 30 absolute differences were below the test tolerance of `1e-12`.
 Both methods use the same blur kernel, so this checks the calculations,
 not how accurately the kernel describes a real lens.
 
-Next: summarize the results and limitations (Day 4).
+## Stripe Imaging: Day 4
+
+### Key Findings
+
+**The hardest stripes to see were not the ones most affected by defocus.**
+On Day 1, the 8-sample stripes lost more contrast than the 32-sample stripes
+(`0.478` versus `0.041`). Day 2 showed why I couldn't extend that trend to
+every finer pattern. The largest absolute drop was `0.500` at 10 samples
+per cycle. At 4 samples, contrast was already low in focus (`0.172`) and
+fell to `0.070` with defocus.
+
+On Day 3, I switched to a single spatial frequency at a time. Across 30
+sinusoidal cases, the largest absolute difference between the simulated
+contrast and the Fourier prediction was about `3.3 × 10⁻¹⁶` in this run.
+
+### Model Limitations
+
+- The stripes repeat indefinitely and stay constant vertically. The model
+  leaves out scene edges, sensor noise, and variations in blur across an image.
+- I tested even periods from 4 to 32 samples at two focus settings. The
+  10-sample result applies to this grid and sweep, not to every camera.
+- Both calculations use the same blur kernel. To check a real lens, I would
+  need images of a known target and a calibrated image scale.
+
+### What I Learned
+
+I started by asking which stripes looked blurriest. Plotting both curves
+helped me separate two questions: how much contrast is left, and how much
+did defocus remove? I would keep the in-focus image as a reference in a
+camera experiment, because the blurred image alone can't tell me both.
