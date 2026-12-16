@@ -49,7 +49,7 @@ These experiences outside this repository shape the questions I explore in Pytho
 - [Systems simulation](#03_systems_simulation): small rule-based and resource-budget examples.
 - [Robotics](#04_robotics_simulator): differential-drive motion and two-link arm geometry.
 - [Optics](05_Optics/README.md): Fourier optics, beam alignment, spectrometer calibration, and stripe imaging.
-- [Astronomy and Mars oxygen](06_Astronomy/README.md): exoplanet transits, an oxygen escape-speed comparison, and habitat storage, outage, and reserve studies.
+- [Astronomy and Mars oxygen](06_Astronomy/README.md): stellar radiation, exoplanet transits, oxygen escape speed, and habitat storage and outage studies.
 - [How to run and test](#how-to-run): commands and the repository test suite.
 
 ## Learning Timeline
@@ -158,6 +158,7 @@ models to make physical assumptions visible.
 
 See the [astronomy study guide](06_Astronomy/README.md) for the models, assumptions, results, tests, and limitations.
 
+- [`stellar_temperature.py`](06_Astronomy/stellar_temperature.py): Uses Wien's law to estimate the peak wavelength of a star modeled as a blackbody.
 - `exoplanet_transit.py`: Calculates how a planet blocks part of a star's light as it moves across the stellar disk.
 - `transit_study.py`: Generates and plots a synthetic exoplanet transit light curve.
 - `mars_oxygen_escape.py`: Compares ideal Mars escape speed with the thermal speed of oxygen molecules.
@@ -229,6 +230,7 @@ python3 05_Optics/spectrometer_calibration.py
 python3 05_Optics/stripe_imaging.py
 python3 05_Optics/stripe_contrast_sweep.py
 python3 05_Optics/sinusoidal_validation.py
+python3 06_Astronomy/stellar_temperature.py
 python3 06_Astronomy/exoplanet_transit.py
 python3 06_Astronomy/transit_study.py
 python3 06_Astronomy/mars_oxygen_escape.py

@@ -1,11 +1,37 @@
 # Introductory Astronomy and Mars Oxygen Studies
 
-This folder contains an exoplanet-transit study and five small Mars-oxygen
-steps. The transit model uses synthetic data and simple circle geometry.
+This folder covers stellar radiation, exoplanet transits, and Mars oxygen.
+The transit model uses synthetic data and simple circle geometry.
 The Mars studies compare physical speed scales, track an illustrative
 enclosed-habitat oxygen inventory, examine production outages, and estimate
 a starting stock for a chosen reserve target.
 They do not predict atmospheric lifetime or human survival.
+
+## Stellar Radiation: Day 1
+
+How does a star's temperature affect the wavelength where it emits most
+strongly? I started with an ideal blackbody and a spectrum measured per
+unit wavelength. Wien's displacement law gives the peak directly:
+
+`peak wavelength (nm) = 2,897,772 (nm K) / temperature (K)`
+
+I converted the [NIST wavelength constant](https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf#page=50)
+from meters to nanometers and rounded it to the nearest nm K.
+
+| Temperature (K) | Peak wavelength (nm) |
+| ---: | ---: |
+| 3,000 | 965.9 |
+| 4,500 | 643.9 |
+| 5,800 | 499.6 |
+| 8,000 | 362.2 |
+| 12,000 | 241.5 |
+
+Doubling the temperature halves the peak wavelength. At 5,800 K the peak
+is near 500 nm, but the star also emits at other visible wavelengths.
+Its apparent color depends on that mix of light and how our eyes respond.
+
+Run `python3 06_Astronomy/stellar_temperature.py` from the repository root.
+This first step uses only the Python standard library.
 
 ## Exoplanet Transit: Scientific Question
 
@@ -51,6 +77,9 @@ as fractions of the stellar radius.
 - The light curves are synthetic rather than telescope measurements.
 
 ## Files
+
+- `stellar_temperature.py`: Calculates peak wavelengths for five example temperatures.
+- `../tests/test_stellar_temperature.py`: Checks the wavelength scale, inverse temperature relationship, and invalid inputs.
 
 - `exoplanet_transit.py`: Contains the reusable geometry, motion, and flux
   calculations.
@@ -124,8 +153,7 @@ shallower, rounded light curve.
 
 ## Tests
 
-Run the repository tests, including all seven astronomy and Mars-oxygen test
-modules, from the root:
+Run the repository tests from the root:
 
 ```bash
 python3 -m unittest discover -s tests -v
