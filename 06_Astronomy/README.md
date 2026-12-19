@@ -72,6 +72,36 @@ energy of a photon at that wavelength. At a fixed wavelength, though,
 a photon has the same energy no matter which star emitted it.
 These values are not averages over the whole spectrum.
 
+## Stellar Radiation: Day 4
+
+If a 5,800 K blackbody peaks near 500 nm, how much light does it emit at
+other wavelengths? Unlike Day 2, I kept the temperature fixed and varied
+the wavelength from 100 to 2,000 nm in 5 nm steps.
+
+![A broad peak near 500 nm with high radiance at both 450 and 650 nm](../assets/blackbody_spectrum.png)
+
+I used the [wavelength form of Planck's law](https://topex.ucsd.edu/rs/radiation.pdf#page=1):
+
+$$
+B_\lambda(T) = \frac{2hc^2}{\lambda^5}
+\frac{1}{\exp\left(\frac{hc}{\lambda k_B T}\right)-1}
+$$
+
+The exponent is Day 3's photon energy divided by $k_B T$, where $k_B$ is
+the [Boltzmann constant](https://www.nist.gov/si-redefinition/kelvin/kelvin-boltzmann-constant).
+I used meters in the formula and multiplied the result by $10^{-9}$ to
+report spectral radiance per nanometer.
+
+| Wavelength | Spectral radiance (W / m² / sr / nm) | Relative to 500 nm |
+| ---: | ---: | ---: |
+| 450 nm | 26,154.6 | 97.3% |
+| 500 nm | 26,882.2 | 100.0% |
+| 650 nm | 23,098.9 | 85.9% |
+
+The peak is broad. Even at 650 nm, the radiance is about 86% of the value
+at 500 nm. These ratios compare individual wavelengths, not fractions of
+total power. The peak alone cannot tell us what color a star looks like.
+
 ## Exoplanet Transit: Scientific Question
 
 How do planet size and the path across the star change the observed transit
@@ -120,8 +150,10 @@ as fractions of the stellar radius.
 - `stellar_temperature.py`: Calculates peak wavelengths for five example temperatures.
 - `plot_stellar_temperature.py`: Plots the temperature curve and saves `assets/stellar_temperature.png`.
 - `photon_energy.py`: Reports single-photon energies at the five peak wavelengths.
+- `blackbody_spectrum.py`: Plots a 5,800 K blackbody spectrum and prints three sample radiances.
 - `../tests/test_stellar_temperature.py`: Checks the wavelength scale, inverse temperature relationship, invalid inputs, and PNG output.
 - `../tests/test_photon_energy.py`: Checks a 500 nm photon, temperature doubling at the peak, and invalid wavelengths.
+- `../tests/test_blackbody_spectrum.py`: Checks the radiance scale, spectrum shape, short wavelengths, invalid inputs, and plot output.
 
 - `exoplanet_transit.py`: Contains the reusable geometry, motion, and flux
   calculations.
@@ -159,6 +191,7 @@ pip install -r requirements.txt
 python3 06_Astronomy/stellar_temperature.py
 python3 06_Astronomy/plot_stellar_temperature.py
 python3 06_Astronomy/photon_energy.py
+python3 06_Astronomy/blackbody_spectrum.py
 python3 06_Astronomy/exoplanet_transit.py
 python3 06_Astronomy/transit_study.py
 python3 06_Astronomy/mars_oxygen_escape.py
