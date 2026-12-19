@@ -48,6 +48,30 @@ flattens because peak wavelength is proportional to `1 / T`.
 Each point represents a different temperature. This is not the full
 spectrum of a single star.
 
+## Stellar Radiation: Day 3
+
+How much energy does one photon carry at each peak wavelength? I used
+`E = hf` from chemistry and `f = c / λ` to connect photon energy to the
+blackbody model from Day 1.
+
+For a 5,800 K blackbody, the wavelength spectrum peaks near 499.6 nm.
+I converted the unrounded wavelength to meters before calculating the
+frequency and energy with the [NIST SI constants](https://www.nist.gov/si-redefinition/definitions-si-base-units).
+
+| Temperature (K) | Peak wavelength (nm) | Energy per photon (J) | Energy per photon (eV) |
+| ---: | ---: | ---: | ---: |
+| 3,000 | 965.9 | 2.057e-19 | 1.284 |
+| 4,500 | 643.9 | 3.085e-19 | 1.925 |
+| 5,800 | 499.6 | 3.976e-19 | 2.482 |
+| 8,000 | 362.2 | 5.484e-19 | 3.423 |
+| 12,000 | 241.5 | 8.226e-19 | 5.134 |
+
+Wien's law gives `λ_peak = b / T`, so `E = hc / λ_peak = hcT / b`.
+Doubling the temperature halves the peak wavelength and doubles the
+energy of a photon at that wavelength. At a fixed wavelength, though,
+a photon has the same energy no matter which star emitted it.
+These values are not averages over the whole spectrum.
+
 ## Exoplanet Transit: Scientific Question
 
 How do planet size and the path across the star change the observed transit
@@ -95,7 +119,9 @@ as fractions of the stellar radius.
 
 - `stellar_temperature.py`: Calculates peak wavelengths for five example temperatures.
 - `plot_stellar_temperature.py`: Plots the temperature curve and saves `assets/stellar_temperature.png`.
+- `photon_energy.py`: Reports single-photon energies at the five peak wavelengths.
 - `../tests/test_stellar_temperature.py`: Checks the wavelength scale, inverse temperature relationship, invalid inputs, and PNG output.
+- `../tests/test_photon_energy.py`: Checks a 500 nm photon, temperature doubling at the peak, and invalid wavelengths.
 
 - `exoplanet_transit.py`: Contains the reusable geometry, motion, and flux
   calculations.
@@ -132,6 +158,7 @@ From the repository root, install the requirements and run:
 pip install -r requirements.txt
 python3 06_Astronomy/stellar_temperature.py
 python3 06_Astronomy/plot_stellar_temperature.py
+python3 06_Astronomy/photon_energy.py
 python3 06_Astronomy/exoplanet_transit.py
 python3 06_Astronomy/transit_study.py
 python3 06_Astronomy/mars_oxygen_escape.py

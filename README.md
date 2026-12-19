@@ -160,6 +160,7 @@ See the [astronomy study guide](06_Astronomy/README.md) for the models, assumpti
 
 - [`stellar_temperature.py`](06_Astronomy/stellar_temperature.py): Uses Wien's law to estimate the peak wavelength of a star modeled as a blackbody.
 - [`plot_stellar_temperature.py`](06_Astronomy/plot_stellar_temperature.py): Plots peak wavelength against temperature and marks the five examples from Day 1.
+- [`photon_energy.py`](06_Astronomy/photon_energy.py): Calculates the energy of one photon at each blackbody peak wavelength in joules and electronvolts.
 - `exoplanet_transit.py`: Calculates how a planet blocks part of a star's light as it moves across the stellar disk.
 - `transit_study.py`: Generates and plots a synthetic exoplanet transit light curve.
 - `mars_oxygen_escape.py`: Compares ideal Mars escape speed with the thermal speed of oxygen molecules.
@@ -233,6 +234,7 @@ python3 05_Optics/stripe_contrast_sweep.py
 python3 05_Optics/sinusoidal_validation.py
 python3 06_Astronomy/stellar_temperature.py
 python3 06_Astronomy/plot_stellar_temperature.py
+python3 06_Astronomy/photon_energy.py
 python3 06_Astronomy/exoplanet_transit.py
 python3 06_Astronomy/transit_study.py
 python3 06_Astronomy/mars_oxygen_escape.py
