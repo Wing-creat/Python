@@ -33,6 +33,21 @@ Its apparent color depends on that mix of light and how our eyes respond.
 Run `python3 06_Astronomy/stellar_temperature.py` from the repository root.
 This first step uses only the Python standard library.
 
+## Stellar Radiation: Day 2
+
+Does the same temperature increase always shift the peak by the same amount?
+I plotted Wien's law from 3,000 to 12,000 K in 50 K steps. The orange dots
+mark the five examples from Day 1.
+
+![Peak wavelength falls steeply at first and then more gradually as temperature rises](../assets/stellar_temperature.png)
+
+From 3,000 to 4,500 K, the peak shifts by about 322 nm. From 4,500 to
+6,000 K, the same 1,500 K increase shifts it by only 161 nm. The curve
+flattens because peak wavelength is proportional to `1 / T`.
+
+Each point represents a different temperature. This is not the full
+spectrum of a single star.
+
 ## Exoplanet Transit: Scientific Question
 
 How do planet size and the path across the star change the observed transit
@@ -79,7 +94,8 @@ as fractions of the stellar radius.
 ## Files
 
 - `stellar_temperature.py`: Calculates peak wavelengths for five example temperatures.
-- `../tests/test_stellar_temperature.py`: Checks the wavelength scale, inverse temperature relationship, and invalid inputs.
+- `plot_stellar_temperature.py`: Plots the temperature curve and saves `assets/stellar_temperature.png`.
+- `../tests/test_stellar_temperature.py`: Checks the wavelength scale, inverse temperature relationship, invalid inputs, and PNG output.
 
 - `exoplanet_transit.py`: Contains the reusable geometry, motion, and flux
   calculations.
@@ -114,6 +130,8 @@ From the repository root, install the requirements and run:
 
 ```bash
 pip install -r requirements.txt
+python3 06_Astronomy/stellar_temperature.py
+python3 06_Astronomy/plot_stellar_temperature.py
 python3 06_Astronomy/exoplanet_transit.py
 python3 06_Astronomy/transit_study.py
 python3 06_Astronomy/mars_oxygen_escape.py

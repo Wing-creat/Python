@@ -4,6 +4,7 @@
 import math
 
 WIEN_CONSTANT_NM_K = 2_897_772  # Wien's wavelength constant in nm K
+EXAMPLE_TEMPERATURES_K = (3000, 4500, 5800, 8000, 12000)
 
 
 def peak_wavelength_nm(temperature_k):
@@ -15,6 +16,6 @@ def peak_wavelength_nm(temperature_k):
 
 if __name__ == "__main__":
     print("Temperature (K)   Peak wavelength (nm)")
-    for temperature in (3000, 4500, 5800, 8000, 12000):
+    for temperature in EXAMPLE_TEMPERATURES_K:
         peak = peak_wavelength_nm(temperature)
         print(f"{temperature:15d}   {peak:20.1f}")
