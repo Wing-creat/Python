@@ -102,6 +102,32 @@ The peak is broad. Even at 650 nm, the radiance is about 86% of the value
 at 500 nm. These ratios compare individual wavelengths, not fractions of
 total power. The peak alone cannot tell us what color a star looks like.
 
+## Stellar Radiation: Day 5
+
+Can I recover Day 1's peak wavelengths from the shape of each spectrum?
+For each temperature, I used Day 4's Planck function from 100 to 2,000 nm
+and picked the wavelength with the highest sampled radiance. Only then
+did I compare it with Wien's prediction.
+
+![Five normalized spectra with peaks shifting from 966 to 241 nm as temperature rises](../assets/blackbody_comparison.png)
+
+The dots mark the peaks sampled every 1 nm. I divided each curve by its
+own maximum to compare shapes and peak positions, not absolute brightness.
+The colors identify temperatures, not how the stars would look.
+
+| Temperature (K) | Wien (nm) | Peak, 5 nm step | Absolute error (nm) | Peak, 1 nm step | Absolute error (nm) |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 3,000 | 965.924 | 965 | 0.924 | 966 | 0.076 |
+| 4,500 | 643.949 | 645 | 1.051 | 644 | 0.051 |
+| 5,800 | 499.616 | 500 | 0.384 | 500 | 0.384 |
+| 8,000 | 362.221 | 360 | 2.221 | 362 | 0.221 |
+| 12,000 | 241.481 | 240 | 1.481 | 241 | 0.481 |
+
+The largest absolute error fell from **2.221 nm to 0.481 nm**. At 8,000 K,
+the finer grid included 362 nm, which the 5 nm grid skipped. At 5,800 K,
+both grids picked 500 nm, so the error stayed the same. This checks how
+well the sampled model locates a peak, not how well it fits a real star.
+
 ## Exoplanet Transit: Scientific Question
 
 How do planet size and the path across the star change the observed transit
@@ -151,9 +177,10 @@ as fractions of the stellar radius.
 - `plot_stellar_temperature.py`: Plots the temperature curve and saves `assets/stellar_temperature.png`.
 - `photon_energy.py`: Reports single-photon energies at the five peak wavelengths.
 - `blackbody_spectrum.py`: Plots a 5,800 K blackbody spectrum and prints three sample radiances.
+- `compare_blackbody_spectra.py`: Plots five normalized spectra and reports peak errors for 5 nm and 1 nm sampling.
 - `../tests/test_stellar_temperature.py`: Checks the wavelength scale, inverse temperature relationship, invalid inputs, and PNG output.
 - `../tests/test_photon_energy.py`: Checks a 500 nm photon, temperature doubling at the peak, and invalid wavelengths.
-- `../tests/test_blackbody_spectrum.py`: Checks the radiance scale, spectrum shape, short wavelengths, invalid inputs, and plot output.
+- `../tests/test_blackbody_spectrum.py`: Checks radiance, normalization, sampled peaks, invalid inputs, and plot output.
 
 - `exoplanet_transit.py`: Contains the reusable geometry, motion, and flux
   calculations.
@@ -192,6 +219,7 @@ python3 06_Astronomy/stellar_temperature.py
 python3 06_Astronomy/plot_stellar_temperature.py
 python3 06_Astronomy/photon_energy.py
 python3 06_Astronomy/blackbody_spectrum.py
+python3 06_Astronomy/compare_blackbody_spectra.py
 python3 06_Astronomy/exoplanet_transit.py
 python3 06_Astronomy/transit_study.py
 python3 06_Astronomy/mars_oxygen_escape.py
