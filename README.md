@@ -21,6 +21,7 @@ systems, numerical modeling, sensors and feedback control.
 | [Stripe imaging and contrast](05_Optics/README.md#stripe-imaging-day-2) | The finest stripes didn’t lose the most contrast under defocus. I then [checked sinusoidal stripes](05_Optics/README.md#stripe-imaging-day-3) against the blur kernel’s frequency response. |
 | [Two-link arm kinematics](#two-link-arm-inverse-kinematics) | I found two joint configurations for one target and checked both by calculating the tip position from the angles. |
 | [Mars habitat oxygen storage](06_Astronomy/README.md#mars-oxygen-day-6-wrap-up) | In a four-day production outage scenario, I checked the starting reserve calculation against a day-by-day simulation. |
+| [Stellar radiation](06_Astronomy/README.md#stellar-radiation-day-6-reflection) | I compared five blackbody spectra with Wien's law and explored why finding the right peak doesn't tell me a star's color. |
 | [Exoplanet transits](06_Astronomy/README.md#exoplanet-transit-parameter-comparison) | I changed a planet’s radius and path across a star to see how each affects the depth and duration of a simulated transit. |
 
 | [Where does defocus reduce contrast most?](05_Optics/README.md#stripe-imaging-day-2) | [How can two arm poses reach one target?](#two-link-arm-inverse-kinematics) |

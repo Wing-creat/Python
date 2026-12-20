@@ -128,6 +128,43 @@ the finer grid included 362 nm, which the 5 nm grid skipped. At 5,800 K,
 both grids picked 500 nm, so the error stayed the same. This checks how
 well the sampled model locates a peak, not how well it fits a real star.
 
+## Stellar Radiation: Day 6 Reflection
+
+I started by asking where a star emits most strongly. By Day 5 I had a
+second question: **if my code gets the peak right, what else can I trust?**
+
+**What the peak tells me.** In the blackbody model, raising the temperature
+from 3,000 to 12,000 K moves the peak of the wavelength spectrum from about
+966 to 241 nm. The temperature quadruples, so the peak wavelength falls to
+one quarter of its original value. A photon at the new peak carries four
+times as much energy (`E = hc / λ`). A 500 nm photon, though, has the same
+energy in both spectra.
+
+**What the peak leaves out.** At 5,800 K, the peak is near 500 nm, yet the
+radiance at 650 nm is still 85.9% of the value at 500 nm. I would miss that
+broad spread if I kept only the peak. To predict what color a star looks
+like, I would need to consider the whole visible spectrum and how our eyes
+respond to it.
+
+**What I actually tested.** On Day 1 I calculated the peak directly. On
+Day 5 I searched each Planck curve from 100 to 2,000 nm without using
+Wien's prediction. Across the five temperatures, reducing the step
+from 5 to 1 nm cut the largest absolute error from 2.221 to 0.481 nm. At
+5,800 K both grids picked 500 nm, so the finer grid made no difference there.
+Neither grid could find a peak outside the sampled range.
+
+[Wien's law follows from Planck's law](https://galileo.phys.virginia.edu/classes/252/black_body_radiation.html).
+Their agreement checks how well my code locates the peak, not whether a
+real star follows the model. Even if I accidentally doubled every radiance
+value, the peaks and normalized curves would look identical. That's why
+the separate [test of radiance at 500 nm](../tests/test_blackbody_spectrum.py)
+matters.
+
+I used no telescope data. To test the blackbody approximation itself, I
+would compare the 5,800 K curve with a measured solar spectrum on the same
+wavelength grid, normalize both at 500 nm, and look for where their shapes
+differ most.
+
 ## Exoplanet Transit: Scientific Question
 
 How do planet size and the path across the star change the observed transit
