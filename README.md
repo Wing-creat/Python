@@ -50,7 +50,7 @@ These experiences outside this repository shape the questions I explore in Pytho
 - [Systems simulation](#03_systems_simulation): small rule-based and resource-budget examples.
 - [Robotics](#04_robotics_simulator): differential-drive motion and two-link arm geometry.
 - [Optics](05_Optics/README.md): Fourier optics, beam alignment, spectrometer calibration, and stripe imaging.
-- [Astronomy and Mars oxygen](06_Astronomy/README.md): stellar radiation, exoplanet transits, oxygen escape speed, and habitat storage and outage studies.
+- [Astronomy and Mars oxygen](06_Astronomy/README.md): galaxy rotation, stellar radiation, exoplanet transits, oxygen escape speed, and habitat storage and outage studies.
 - [How to run and test](#how-to-run): commands and the repository test suite.
 
 ## Learning Timeline
@@ -159,6 +159,7 @@ models to make physical assumptions visible.
 
 See the [astronomy study guide](06_Astronomy/README.md) for the models, assumptions, results, tests, and limitations.
 
+- [`galaxy_rotation.py`](06_Astronomy/galaxy_rotation.py): Compares circular speeds at five radii in a [point-mass model](06_Astronomy/README.md#galaxy-rotation-curves-day-1).
 - [`stellar_temperature.py`](06_Astronomy/stellar_temperature.py): Uses Wien's law to estimate the peak wavelength of a star modeled as a blackbody.
 - [`plot_stellar_temperature.py`](06_Astronomy/plot_stellar_temperature.py): Plots peak wavelength against temperature and marks the five examples from Day 1.
 - [`photon_energy.py`](06_Astronomy/photon_energy.py): Calculates the energy of one photon at each blackbody peak wavelength in joules and electronvolts.
@@ -235,6 +236,7 @@ python3 05_Optics/spectrometer_calibration.py
 python3 05_Optics/stripe_imaging.py
 python3 05_Optics/stripe_contrast_sweep.py
 python3 05_Optics/sinusoidal_validation.py
+python3 06_Astronomy/galaxy_rotation.py
 python3 06_Astronomy/stellar_temperature.py
 python3 06_Astronomy/plot_stellar_temperature.py
 python3 06_Astronomy/photon_energy.py

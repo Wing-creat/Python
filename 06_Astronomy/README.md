@@ -1,11 +1,47 @@
 # Introductory Astronomy and Mars Oxygen Studies
 
-This folder covers stellar radiation, exoplanet transits, and Mars oxygen.
+This folder covers galaxy rotation, stellar radiation, exoplanet transits,
+and Mars oxygen.
 The transit model uses synthetic data and simple circle geometry.
 The Mars studies compare physical speed scales, track an illustrative
 enclosed-habitat oxygen inventory, examine production outages, and estimate
 a starting stock for a chosen reserve target.
 They do not predict atmospheric lifetime or human survival.
+
+## Galaxy Rotation Curves: Day 1
+
+How fast would stars orbit if all the mass of a galaxy were concentrated
+at its center? I put 100 billion solar masses at a single point and compared
+circular orbits at five radii. This is an example, not a measured galaxy.
+
+For a [point mass](https://galaxiesbook.org/chapters/I-01.-Gravitation_4-Examples-of-spherical-potentials.html),
+gravity supplies the acceleration needed for a circular orbit:
+
+$$
+\frac{GM}{r^2} = \frac{v^2}{r}
+\quad\Rightarrow\quad v = \sqrt{\frac{GM}{r}}.
+$$
+
+I used `G = 4.300917 × 10⁻⁶` in kpc (km/s)² per solar mass, so a radius
+in kiloparsecs (kpc) gives a speed in km/s. I used the values of `GM_sun`
+and `kpc` in the [Astropy constants table](https://docs.astropy.org/en/stable/constants/)
+for the conversion. The script itself only needs Python's standard library.
+
+| Radius (kpc) | Circular speed (km/s) |
+| ---: | ---: |
+| 5 | 293.3 |
+| 10 | 207.4 |
+| 15 | 169.3 |
+| 20 | 146.6 |
+| 25 | 131.2 |
+
+From 5 to 20 kpc, the radius quadruples and the speed halves. Choosing a
+larger central mass would raise every speed but leave that ratio unchanged.
+These are different orbits, not one star slowing down over time.
+
+This model leaves out the distribution of stars and gas. It cannot tell me
+whether a galaxy needs dark matter. What would happen if more mass lay
+inside each successively larger orbit?
 
 ## Stellar Radiation: Day 1
 
@@ -210,6 +246,9 @@ as fractions of the stellar radius.
 
 ## Files
 
+- `galaxy_rotation.py`: Prints circular speeds at five radii around a point mass.
+- `../tests/test_galaxy_rotation.py`: Checks the speed scale, radius and mass scaling, and invalid inputs.
+
 - `stellar_temperature.py`: Calculates peak wavelengths for five example temperatures.
 - `plot_stellar_temperature.py`: Plots the temperature curve and saves `assets/stellar_temperature.png`.
 - `photon_energy.py`: Reports single-photon energies at the five peak wavelengths.
@@ -252,6 +291,7 @@ From the repository root, install the requirements and run:
 
 ```bash
 pip install -r requirements.txt
+python3 06_Astronomy/galaxy_rotation.py
 python3 06_Astronomy/stellar_temperature.py
 python3 06_Astronomy/plot_stellar_temperature.py
 python3 06_Astronomy/photon_energy.py
