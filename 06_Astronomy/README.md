@@ -43,6 +43,22 @@ This model leaves out the distribution of stars and gas. It cannot tell me
 whether a galaxy needs dark matter. What would happen if more mass lay
 inside each successively larger orbit?
 
+## Galaxy Rotation Curves: Day 2
+
+Does circular speed drop by the same amount for every extra 5 kpc?
+I kept the mass fixed at 100 billion solar masses and calculated the speed
+every 0.1 kpc from 5 to 25 kpc. The orange dots mark the five Day 1
+calculations on the blue curve. Neither the dots nor the line are observations.
+
+![Point-mass rotation curve dropping steeply from 5 to 10 kpc and more slowly from 20 to 25 kpc](../assets/galaxy_rotation.png)
+
+From 5 to 10 kpc the speed drops by about **86 km/s**. From 20 to 25 kpc
+it drops by only **15 km/s**. The first step doubles the radius, while the
+second adds just 25%. Since speed scales as `1 / sqrt(r)`, the curve gets
+less steep but keeps falling toward zero.
+
+Run `python3 06_Astronomy/plot_galaxy_rotation.py` from the repository root.
+
 ## Stellar Radiation: Day 1
 
 How does a star's temperature affect the wavelength where it emits most
@@ -247,7 +263,8 @@ as fractions of the stellar radius.
 ## Files
 
 - `galaxy_rotation.py`: Prints circular speeds at five radii around a point mass.
-- `../tests/test_galaxy_rotation.py`: Checks the speed scale, radius and mass scaling, and invalid inputs.
+- `plot_galaxy_rotation.py`: Plots the point-mass rotation curve and labels the five Day 1 speeds.
+- `../tests/test_galaxy_rotation.py`: Checks the speed scale, radius and mass scaling, invalid inputs, and PNG output.
 
 - `stellar_temperature.py`: Calculates peak wavelengths for five example temperatures.
 - `plot_stellar_temperature.py`: Plots the temperature curve and saves `assets/stellar_temperature.png`.
@@ -292,6 +309,7 @@ From the repository root, install the requirements and run:
 ```bash
 pip install -r requirements.txt
 python3 06_Astronomy/galaxy_rotation.py
+python3 06_Astronomy/plot_galaxy_rotation.py
 python3 06_Astronomy/stellar_temperature.py
 python3 06_Astronomy/plot_stellar_temperature.py
 python3 06_Astronomy/photon_energy.py

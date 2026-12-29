@@ -3,6 +3,8 @@
 import math
 
 G = 4.300917e-6  # kpc (km/s)^2 per solar mass
+CENTRAL_MASS_SOLAR = 100_000_000_000  # Example mass, not a measurement
+EXAMPLE_RADII_KPC = (5, 10, 15, 20, 25)
 
 
 def circular_speed_km_s(radius_kpc, mass_solar):
@@ -16,9 +18,8 @@ def circular_speed_km_s(radius_kpc, mass_solar):
 
 
 if __name__ == "__main__":
-    central_mass = 100_000_000_000  # Example mass, not a measurement
-    print(f"Point mass: {central_mass:,} solar masses")
+    print(f"Point mass: {CENTRAL_MASS_SOLAR:,} solar masses")
     print("Radius (kpc)   Circular speed (km/s)")
-    for radius in (5, 10, 15, 20, 25):
-        speed = circular_speed_km_s(radius, central_mass)
+    for radius in EXAMPLE_RADII_KPC:
+        speed = circular_speed_km_s(radius, CENTRAL_MASS_SOLAR)
         print(f"{radius:12d}   {speed:21.1f}")
