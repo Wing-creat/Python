@@ -97,6 +97,37 @@ This is a teaching model, not a fit to a galaxy disk or evidence for dark matter
 
 Run `python3 06_Astronomy/compare_galaxy_rotation.py` from the repository root.
 
+## Galaxy Rotation Curves: Day 4
+
+Both models from Day 3 predict falling speeds beyond 15 kpc. What does
+the outer rotation curve of a real galaxy look like? I plotted all 43
+measurements for NGC 3198 without smoothing them or fitting a model.
+
+![NGC 3198 rotation speeds rise rapidly and then stay near 150 km/s. A close-up shows a small dip around 30 kpc.](../assets/ngc3198_rotation.png)
+
+**Figure 2. Observed rotation speeds in NGC 3198.**
+(a) Each point shows the speed at a different distance from the galaxy's
+center. (b) The same 15 points in the shaded region appear on a narrower
+vertical scale. I reused 15 kpc from Day 3 to choose the zoom, not as a
+measured edge of NGC 3198.
+
+When the radius doubles from 16.07 to 32.14 kpc, the reported speed
+changes from **153 ± 2 to 147 ± 2 km/s**. Across the whole outer region,
+the measured values range from 146 to 154 km/s. The curve looks nearly
+flat in (a), but (b) shows a small dip near 30 kpc and a gradual recovery.
+The plot alone doesn't tell me what mass distribution produces this shape.
+
+**Data:** I copied `R` (kpc), `Vobs` and `e_Vobs` (km/s) from
+[SPARC Table 2](https://astroweb.cwru.edu/SPARC/MassModels_Lelli2016c.mrt)
+into a [local CSV](data/ngc3198.csv) with units in the column names.
+The bars show the reported random errors, which exclude systematic
+uncertainty in the galaxy's inclination.
+[Lelli, McGaugh & Schombert (2016)](https://doi.org/10.3847/0004-6256/152/6/157)
+list the original sources in [Table 1](https://astroweb.cwru.edu/SPARC/SPARC_Lelli2016c.mrt):
+Daigle et al. (2006), Begeman et al. (1991) and Begeman (1987).
+
+Run `python3 06_Astronomy/ngc3198_rotation.py` from the repository root.
+
 ## Stellar Radiation: Day 1
 
 How does a star's temperature affect the wavelength where it emits most
@@ -303,7 +334,8 @@ as fractions of the stellar radius.
 - `galaxy_rotation.py`: Calculates enclosed mass for a uniform sphere and circular speed for a given enclosed mass. Running it prints the Day 1 point-mass example.
 - `plot_galaxy_rotation.py`: Plots the point-mass rotation curve and labels the five Day 1 speeds.
 - `compare_galaxy_rotation.py`: Compares enclosed masses and speeds for the point mass and uniform sphere.
-- `../tests/test_galaxy_rotation.py`: Checks speed scaling, enclosed mass inside and outside the sphere, invalid inputs, and both PNG outputs.
+- `ngc3198_rotation.py`: Plots the observed speeds and random errors from `data/ngc3198.csv`.
+- `../tests/test_galaxy_rotation.py`: Checks speed scaling, enclosed mass, invalid inputs, the NGC 3198 data, and all three PNG outputs.
 
 - `stellar_temperature.py`: Calculates peak wavelengths for five example temperatures.
 - `plot_stellar_temperature.py`: Plots the temperature curve and saves `assets/stellar_temperature.png`.
@@ -350,6 +382,7 @@ pip install -r requirements.txt
 python3 06_Astronomy/galaxy_rotation.py
 python3 06_Astronomy/plot_galaxy_rotation.py
 python3 06_Astronomy/compare_galaxy_rotation.py
+python3 06_Astronomy/ngc3198_rotation.py
 python3 06_Astronomy/stellar_temperature.py
 python3 06_Astronomy/plot_stellar_temperature.py
 python3 06_Astronomy/photon_energy.py

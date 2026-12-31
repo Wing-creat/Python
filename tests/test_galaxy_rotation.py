@@ -1,4 +1,4 @@
-"""Checks for the point-mass and uniform-sphere rotation curves."""
+"""Checks for the rotation models and the observed NGC 3198 curve."""
 
 import subprocess
 import sys
@@ -27,6 +27,21 @@ class GalaxyRotationTests(unittest.TestCase):
 
     def test_comparison_saves_separate_png(self):
         self.check_plot("compare_galaxy_rotation.py", "galaxy_rotation_comparison.png")
+
+    def test_observations_plot_runs_outside_repo(self):
+        self.check_plot("ngc3198_rotation.py", "ngc3198_rotation.png")
+
+    def test_sparc_radii_speeds_and_errors(self):
+        from ngc3198_rotation import load_observations
+
+        radii, speeds, errors = load_observations()
+        self.assertEqual(len(radii), 43)
+        self.assertTrue(all(b > a for a, b in zip(radii, radii[1:])))
+        self.assertTrue(all(error > 0 for error in errors))
+        self.assertEqual((radii[0], speeds[0], errors[0]), (0.32, 24.4, 35.9))
+        self.assertEqual((radii[-1], speeds[-1], errors[-1]), (44.08, 149, 3))
+        outer = speeds[radii >= 15]
+        self.assertEqual((len(outer), min(outer), max(outer)), (15, 146, 154))
 
     def test_half_radius_encloses_one_eighth_of_the_mass(self):
         self.assertEqual(enclosed_mass_solar(0, 8e10, 10), 0)
