@@ -161,6 +161,7 @@ See the [astronomy study guide](06_Astronomy/README.md) for the models, assumpti
 
 - [`galaxy_rotation.py`](06_Astronomy/galaxy_rotation.py): Compares circular speeds at five radii in a [point-mass model](06_Astronomy/README.md#galaxy-rotation-curves-day-1).
 - [`plot_galaxy_rotation.py`](06_Astronomy/plot_galaxy_rotation.py): Plots the [theoretical rotation curve](06_Astronomy/README.md#galaxy-rotation-curves-day-2) from 5 to 25 kpc.
+- [`compare_galaxy_rotation.py`](06_Astronomy/compare_galaxy_rotation.py): Compares [a point mass and a uniform sphere](06_Astronomy/README.md#galaxy-rotation-curves-day-3) with the same total mass.
 - [`stellar_temperature.py`](06_Astronomy/stellar_temperature.py): Uses Wien's law to estimate the peak wavelength of a star modeled as a blackbody.
 - [`plot_stellar_temperature.py`](06_Astronomy/plot_stellar_temperature.py): Plots peak wavelength against temperature and marks the five examples from Day 1.
 - [`photon_energy.py`](06_Astronomy/photon_energy.py): Calculates the energy of one photon at each blackbody peak wavelength in joules and electronvolts.
@@ -239,6 +240,7 @@ python3 05_Optics/stripe_contrast_sweep.py
 python3 05_Optics/sinusoidal_validation.py
 python3 06_Astronomy/galaxy_rotation.py
 python3 06_Astronomy/plot_galaxy_rotation.py
+python3 06_Astronomy/compare_galaxy_rotation.py
 python3 06_Astronomy/stellar_temperature.py
 python3 06_Astronomy/plot_stellar_temperature.py
 python3 06_Astronomy/photon_energy.py

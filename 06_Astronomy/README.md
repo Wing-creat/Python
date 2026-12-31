@@ -59,6 +59,44 @@ less steep but keeps falling toward zero.
 
 Run `python3 06_Astronomy/plot_galaxy_rotation.py` from the repository root.
 
+## Galaxy Rotation Curves: Day 3
+
+Can the same total mass produce a rising rotation curve? I spread the
+100 billion solar masses from Day 2 evenly through a sphere of radius
+`R = 15 kpc`. I kept the same orbits from 5 to 25 kpc for comparison.
+
+For a [spherical mass distribution](https://galaxiesbook.org/chapters/I-01.-Gravitation_3-Circular-velocity-and-dynamical-time.html),
+only the mass inside the orbital radius contributes to the net gravitational
+pull. With uniform density, the fraction of mass inside is the fraction of
+volume inside. At half the sphere's radius, that's only one eighth.
+
+```text
+Inside (r < R):      M(<r) = M_total × (r / R)³
+At or beyond R:      M(<r) = M_total
+Circular speed:      v = sqrt(G × M(<r) / r)
+```
+
+![Enclosed mass and circular speed for a point mass and a uniform sphere. Both models agree from 15 kpc outward.](../assets/galaxy_rotation_comparison.png)
+
+**Figure 1. How the same total mass produces two rotation curves.**
+(a) The uniform sphere encloses more mass as the radius grows, up to its
+edge at 15 kpc (dotted line). (b) Its circular speed rises in the shaded
+region and peaks at the edge. The green segment in each panel shows where
+the two models give identical predictions.
+
+- **Inside:** From 5 to 10 kpc, the enclosed mass grows eightfold while
+  the radius doubles. The speed therefore doubles, from 56.4 to 112.9 km/s.
+  Over the same interval the point-mass speed falls from 293.3 to 207.4 km/s.
+- **At and beyond 15 kpc:** Both models enclose the same total mass.
+  The curves meet at 169.3 km/s and fall together. From the
+  outer speeds alone, I could not tell these two models apart.
+
+The sharp turn at 15 kpc comes from the abrupt edge I chose for the
+[uniform sphere](https://galaxiesbook.org/chapters/I-01.-Gravitation_4-Examples-of-spherical-potentials.html).
+This is a teaching model, not a fit to a galaxy disk or evidence for dark matter.
+
+Run `python3 06_Astronomy/compare_galaxy_rotation.py` from the repository root.
+
 ## Stellar Radiation: Day 1
 
 How does a star's temperature affect the wavelength where it emits most
@@ -262,9 +300,10 @@ as fractions of the stellar radius.
 
 ## Files
 
-- `galaxy_rotation.py`: Prints circular speeds at five radii around a point mass.
+- `galaxy_rotation.py`: Calculates enclosed mass for a uniform sphere and circular speed for a given enclosed mass. Running it prints the Day 1 point-mass example.
 - `plot_galaxy_rotation.py`: Plots the point-mass rotation curve and labels the five Day 1 speeds.
-- `../tests/test_galaxy_rotation.py`: Checks the speed scale, radius and mass scaling, invalid inputs, and PNG output.
+- `compare_galaxy_rotation.py`: Compares enclosed masses and speeds for the point mass and uniform sphere.
+- `../tests/test_galaxy_rotation.py`: Checks speed scaling, enclosed mass inside and outside the sphere, invalid inputs, and both PNG outputs.
 
 - `stellar_temperature.py`: Calculates peak wavelengths for five example temperatures.
 - `plot_stellar_temperature.py`: Plots the temperature curve and saves `assets/stellar_temperature.png`.
@@ -310,6 +349,7 @@ From the repository root, install the requirements and run:
 pip install -r requirements.txt
 python3 06_Astronomy/galaxy_rotation.py
 python3 06_Astronomy/plot_galaxy_rotation.py
+python3 06_Astronomy/compare_galaxy_rotation.py
 python3 06_Astronomy/stellar_temperature.py
 python3 06_Astronomy/plot_stellar_temperature.py
 python3 06_Astronomy/photon_energy.py

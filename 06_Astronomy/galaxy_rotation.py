@@ -1,4 +1,4 @@
-"""Compare circular orbit speeds around a fixed point mass."""
+"""Calculate enclosed mass and circular speed for spherical models."""
 
 import math
 
@@ -7,8 +7,23 @@ CENTRAL_MASS_SOLAR = 100_000_000_000  # Example mass, not a measurement
 EXAMPLE_RADII_KPC = (5, 10, 15, 20, 25)
 
 
+def enclosed_mass_solar(radius_kpc, total_mass_solar, sphere_radius_kpc):
+    """Mass inside radius_kpc for a sphere with uniform density."""
+    if not math.isfinite(radius_kpc) or radius_kpc < 0:
+        raise ValueError("Orbital radius must be nonnegative and finite.")
+    if not math.isfinite(total_mass_solar) or total_mass_solar <= 0:
+        raise ValueError("Total mass must be positive and finite.")
+    if not math.isfinite(sphere_radius_kpc) or sphere_radius_kpc <= 0:
+        raise ValueError("Sphere radius must be positive and finite.")
+
+    if radius_kpc >= sphere_radius_kpc:
+        return total_mass_solar
+    # With uniform density, the mass fraction equals the volume fraction.
+    return total_mass_solar * (radius_kpc / sphere_radius_kpc) ** 3
+
+
 def circular_speed_km_s(radius_kpc, mass_solar):
-    """Return circular speed in km/s for a radius in kpc and mass in solar masses."""
+    """Return circular speed in km/s using the enclosed mass in solar masses."""
     if not math.isfinite(radius_kpc) or radius_kpc <= 0:
         raise ValueError("Radius must be positive and finite.")
     if not math.isfinite(mass_solar) or mass_solar <= 0:
