@@ -31,6 +31,20 @@ class GalaxyRotationTests(unittest.TestCase):
     def test_observations_plot_runs_outside_repo(self):
         self.check_plot("ngc3198_rotation.py", "ngc3198_rotation.png")
 
+    def test_outer_comparison_saves_separate_png(self):
+        self.check_plot("compare_ngc3198.py", "ngc3198_comparison.png")
+
+    def test_fixed_mass_curve_matches_first_outer_point_then_falls(self):
+        from compare_ngc3198 import outer_rotation_curve
+
+        radii, observed, errors, model = outer_rotation_curve()
+        self.assertEqual(len(radii), 15)
+        self.assertEqual((radii[0], observed[0], model[0]), (16.07, 153, 153))
+        i = list(radii).index(32.14)
+        self.assertEqual((observed[i], errors[i]), (147, 2))
+        self.assertAlmostEqual(model[i], 108.19, delta=0.01)
+        self.assertAlmostEqual(observed[-1] - model[-1], 56.62, delta=0.01)
+
     def test_sparc_radii_speeds_and_errors(self):
         from ngc3198_rotation import load_observations
 

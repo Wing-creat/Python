@@ -163,6 +163,7 @@ See the [astronomy study guide](06_Astronomy/README.md) for the models, assumpti
 - [`plot_galaxy_rotation.py`](06_Astronomy/plot_galaxy_rotation.py): Plots the [theoretical rotation curve](06_Astronomy/README.md#galaxy-rotation-curves-day-2) from 5 to 25 kpc.
 - [`compare_galaxy_rotation.py`](06_Astronomy/compare_galaxy_rotation.py): Compares [a point mass and a uniform sphere](06_Astronomy/README.md#galaxy-rotation-curves-day-3) with the same total mass.
 - [`ngc3198_rotation.py`](06_Astronomy/ngc3198_rotation.py): Plots [the observed rotation curve of NGC 3198](06_Astronomy/README.md#galaxy-rotation-curves-day-4) with SPARC error bars and a closer look at the outer region.
+- [`compare_ngc3198.py`](06_Astronomy/compare_ngc3198.py): Checks [how much the speed drops when the radius doubles](06_Astronomy/README.md#galaxy-rotation-curves-day-5) in NGC 3198 and a fixed-mass model.
 - [`stellar_temperature.py`](06_Astronomy/stellar_temperature.py): Uses Wien's law to estimate the peak wavelength of a star modeled as a blackbody.
 - [`plot_stellar_temperature.py`](06_Astronomy/plot_stellar_temperature.py): Plots peak wavelength against temperature and marks the five examples from Day 1.
 - [`photon_energy.py`](06_Astronomy/photon_energy.py): Calculates the energy of one photon at each blackbody peak wavelength in joules and electronvolts.
@@ -243,6 +244,7 @@ python3 06_Astronomy/galaxy_rotation.py
 python3 06_Astronomy/plot_galaxy_rotation.py
 python3 06_Astronomy/compare_galaxy_rotation.py
 python3 06_Astronomy/ngc3198_rotation.py
+python3 06_Astronomy/compare_ngc3198.py
 python3 06_Astronomy/stellar_temperature.py
 python3 06_Astronomy/plot_stellar_temperature.py
 python3 06_Astronomy/photon_energy.py

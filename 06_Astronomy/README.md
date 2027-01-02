@@ -128,6 +128,44 @@ Daigle et al. (2006), Begeman et al. (1991) and Begeman (1987).
 
 Run `python3 06_Astronomy/ngc3198_rotation.py` from the repository root.
 
+## Galaxy Rotation Curves: Day 5
+
+If the radius doubles, how much should the speed drop? I used the same
+15 outer measurements from Day 4. Instead of assuming NGC 3198 has the
+example mass from Day 3, I matched the model to the first of those points:
+153 km/s at 16.07 kpc.
+
+For a spherical model with constant enclosed mass, dividing the circular
+speed at two radii cancels both `G` and `M`:
+
+$$
+v(r) = v_0 \sqrt{\frac{r_0}{r}}.
+$$
+
+![NGC 3198 stays near 150 km/s while the fixed-mass model falls to 92 km/s.](../assets/ngc3198_comparison.png)
+
+**Figure 3. Same starting speed, different predictions farther out.**
+The first point sets the scale, so agreement there is guaranteed.
+The bars show SPARC's random errors on the observations. The orange line
+uses the central value of the starting speed, without propagating its error.
+
+| Radius (kpc) | Observed (km/s) | Model (km/s) | Observed − model (km/s) |
+| ---: | ---: | ---: | ---: |
+| 16.07 | 153 ± 2 | 153.0 | 0.0 |
+| 32.14 | 147 ± 2 | 108.2 | 38.8 |
+| 44.08 | 149 ± 3 | 92.4 | 56.6 |
+
+At twice the starting radius the model speed drops by **29.3%**, but the
+observed speed drops by only **3.9%**. Changing the constant mass would
+move the curve up or down without changing that predicted percentage.
+
+This challenges the assumption that the enclosed mass stays constant.
+It does not prove the presence of dark matter: I haven't modeled the
+gravity of the stellar and gas disks. The next question is how much the
+enclosed mass would have to grow under the spherical approximation.
+
+Run `python3 06_Astronomy/compare_ngc3198.py` from the repository root.
+
 ## Stellar Radiation: Day 1
 
 How does a star's temperature affect the wavelength where it emits most
@@ -335,7 +373,8 @@ as fractions of the stellar radius.
 - `plot_galaxy_rotation.py`: Plots the point-mass rotation curve and labels the five Day 1 speeds.
 - `compare_galaxy_rotation.py`: Compares enclosed masses and speeds for the point mass and uniform sphere.
 - `ngc3198_rotation.py`: Plots the observed speeds and random errors from `data/ngc3198.csv`.
-- `../tests/test_galaxy_rotation.py`: Checks speed scaling, enclosed mass, invalid inputs, the NGC 3198 data, and all three PNG outputs.
+- `compare_ngc3198.py`: Compares the outer speeds with a fixed-mass curve matched to the first outer observation.
+- `../tests/test_galaxy_rotation.py`: Checks speed scaling, enclosed mass, invalid inputs, the NGC 3198 data and comparison, and all four PNG outputs.
 
 - `stellar_temperature.py`: Calculates peak wavelengths for five example temperatures.
 - `plot_stellar_temperature.py`: Plots the temperature curve and saves `assets/stellar_temperature.png`.
@@ -383,6 +422,7 @@ python3 06_Astronomy/galaxy_rotation.py
 python3 06_Astronomy/plot_galaxy_rotation.py
 python3 06_Astronomy/compare_galaxy_rotation.py
 python3 06_Astronomy/ngc3198_rotation.py
+python3 06_Astronomy/compare_ngc3198.py
 python3 06_Astronomy/stellar_temperature.py
 python3 06_Astronomy/plot_stellar_temperature.py
 python3 06_Astronomy/photon_energy.py
